@@ -6,15 +6,15 @@
     <description>Field notes on incident response, detection engineering, and adversary emulation.</description>
     <language>en</language>
     <copyright>© 2026 Anthony Picciano</copyright>
-    <lastBuildDate>Sun, 08 Mar 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="https://adversarypath.com/rss.xml" rel="self" type="application/rss+xml"/>
     <!-- items are added as posts land; newest first, one <item> per post -->
     <item>
-      <title> Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon</title>
+      <title>Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon</title>
       <link>https://adversarypath.com/writing/tracking-smartapesg-clickfix/</link>
       <guid isPermaLink="true">https://adversarypath.com/writing/tracking-smartapesg-clickfix/</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
-      <description>A favicon hash, 2,125 scans, and a registry rotation that happened in a single day.</description>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+      <description>One favicon, 2,125 matching scans, and a registry rotation that happened in a single day.</description>
     </item>
     <item>
       <title>Email Header Analysis for Phishing Triage</title>
