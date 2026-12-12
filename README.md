@@ -30,7 +30,8 @@ HTML, CSS, and vanilla JavaScript. No framework, no build step at deploy, no dep
 │   ├── ipod_classic_flash_mod_rebuild/
 │   ├── lumma-stealer-incident-response/
 │   ├── obsidian_threat_heat_map/
-│   └── public_wifi/
+│   ├── public_wifi/
+|   └── tracking-smartapesg-clickfix/
 ├── assets/
 │   ├── css/site.css
 │   ├── js/site.js
@@ -69,6 +70,7 @@ Accessibility: skip link, per-page `h1`, labelled landmarks, visible focus rings
 
 | Post | Topic |
 |---|---|
+| [Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon](https://adversarypath.com/writing/tracking-smartapesg-clickfix/) | ClickFix, Favicon Pivoting, MITRE ATT&CK, Initial Access, Malicious Copy and Paste |
 | [Email Header Analysis for Phishing Triage](https://adversarypath.com/writing/email-header-triage/) | SPF/DKIM/DMARC alignment, BEC vs spoof classification |
 | [Lumma Stealer in Incident Response](https://adversarypath.com/writing/lumma-stealer-incident-response/) | ClickFix delivery, host and identity containment |
 | [Browser History Forensics](https://adversarypath.com/writing/browser-history-forensics/) | Chrome SQLite artifacts, redirect-to-download reconstruction |

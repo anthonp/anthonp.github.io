@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon - Anthony Picciano</title>
+<meta name="description" content="A favicon hash, 2,125 scans, and a registry rotation that happened in a single day">
+<meta property="article:published_time" content="2026-12-12T09:00:00Z">
+<meta name="author" content="Anthony Picciano">
+<meta name="theme-color" content="#08090a">
+<link rel="canonical" href="https://adversarypath.com/writing/tracking-smartapesg-clickfix/">
+<link rel="alternate" type="application/rss+xml" title="adversarypath - field notes" href="/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon - Anthony Picciano">
+<meta property="og:description" content="A favicon hash, 2,125 scans, and a registry rotation that happened in a single day">
+<meta property="og:url" content="https://adversarypath.com/writing/tracking-smartapesg-clickfix/">
+<meta property="og:site_name" content="adversarypath">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon - Anthony Picciano">
+<meta name="twitter:description" content="A favicon hash, 2,125 scans, and a registry rotation that happened in a single day">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://adversarypath.com/#person",
+  "name": "Anthony Picciano",
+  "alternateName": ["Tony", "TR4C3D"],
+  "url": "https://adversarypath.com/",
+  "jobTitle": "Security Engineer",
+  "knowsAbout": [
+    "Incident Response",
+    "Threat Hunting",
+    "Detection Engineering",
+    "Penetration Testing",
+    "Adversary Emulation",
+    "Vulnerability Assessment",
+    "Security Control Validation",
+    "MITRE ATT&CK",
+    "NIST 800-61",
+    "SIEM",
+    "EDR/XDR",
+    "Identity Security",
+    "Email Security",
+    "Network Security",
+    "Security Hardening",
+    "Linux",
+    "Windows"
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Purdue University Global"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/anthony-picciano/",
+    "https://github.com/anthonp"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon",
+  "datePublished": "2026-12-12T09:00:00Z",
+  "author": {
+    "@id": "https://adversarypath.com/#person"
+  },
+  "keywords": [
+    "Threat Hunting",
+    "ClickFix",
+    "SmartApeSG",
+    "Favicon Pivoting",
+    "Infrastructure Analysis",
+    "T1204.004 User Execution: Malicious Copy and Paste"
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar__inner">
+      <a class="wordmark" href="/">adversarypath</a>
+
+      <a class="side-cta" href="/writing/">all writing</a>
+
+      <a class="side-cta" href="/about/">about</a>
+
+      <nav class="side-nav" aria-label="Sections">
+        <a href="/#proof">./proof</a>
+        <a href="/#experience">./experience</a>
+        <a href="/#writing">./writing</a>
+        <a href="/#certs">./certs</a>
+        <a href="/#contact">./contact</a>
+      </nav>
+
+      <div class="side-block side-block--toc">
+        <span class="side-label">on this page</span>
+        <nav class="side-nav" aria-label="On this page">
+          <a href="#introduction">0. Introduction</a>
+          <a href="#the-hunting-process">The Hunting Process</a>
+          <a href="#the-decoy-front">1. The decoy front</a>
+          <a href="#the-gate">2. The gate</a>
+          <a href="#the-payload">3. The payload</a>
+          <a href="#the-loader">4. The loader</a>
+          <a href="#the-stage-transition">5. The stage transition</a>
+          <a href="#what-this-means">6. What this means</a>
+          <a href="#detection-opportunities">7. Detection opportunities</a>
+          <a href="#limitations">8. Limitations</a>
+          <a href="#trends-from-favicon-search">9. Trends from Favicon Search</a>
+          <a href="#revelations">10. Revelations</a>
+          <a href="#quick-wins">Quick Wins</a>
+        </nav>
+      </div>
+
+      <div class="side-block">
+        <span class="side-label">status</span>
+        <p class="side-status"><span class="live">●</span> open_to_work</p>
+        <p class="side-status">us remote</p>
+        <p class="side-status">studying: cpts / oscp / crto</p>
+      </div>
+
+      <div class="side-block">
+        <span class="side-label">links</span>
+        <div class="side-links">
+          <a href="https://www.linkedin.com/in/anthony-picciano/" rel="me noopener noreferrer">linkedin</a>
+          <a href="https://github.com/anthonp" rel="me noopener noreferrer">github</a>
+        </div>
+      </div>
+
+      <div class="side-params">
+        <p>cookies=0</p>
+        <p>storage=0</p>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <article class="post">
+      <header class="post__header">
+        <h1 class="post__title">Tracking SmartApeSG's ClickFix Footprint Through a Single Favicon</h1>
+        <p class="post__meta">2026-12-12 / 18 min read / Anthony Picciano</p>
+      </header>
+
+      <ul class="tags">
+        <li><span>Threat Hunting</span></li>
+        <li><span>ClickFix</span></li>
+        <li><span>SmartApeSG</span></li>
+        <li><span>Favicon Pivoting</span></li>
+        <li><span>T1204.004 User Execution: Malicious Copy and Paste</span></li>
+      </ul>
+
+      <article class="post__body">
+        <figure>
+          <img loading="lazy" src="/assets/img/calciteclickfix.png" alt="Artistic illustration of calcite peristyles">
+          <figcaption>Figure 1. Calcite columns grown into a classical peristyle around a circular pool in a limestone cavern, lit from a single opening above. Also, a phishing IOC associated with SmartApeSG/ClickFix!</figcaption>
+        </figure>
+
+        <h2 id="introduction">Introduction</h2>
+        <p>Hey! Thanks for joining me! I had a lot of fun tracking this specific lineage down, and I hope some of my findings are interesting to you and help you to think about the cybersecurity surface area differently. Please see section 10 where I dive into the following focuses aimed at assisting you in tackling this threat from a defensive perspective:</p>
+        <ul>
+          <li>Detecting execution.</li>
+          <li>Responding to execution.</li>
+          <li>Addressing kit evolution over time.</li>
+          <li>Are we observing less ClickFix?</li>
+          <li>How does it get to the victim?</li>
+          <li>Proactive Measures.</li>
+          <li>Automating the heavy lifting.</li>
+        </ul>
+        <figure>
+          <img loading="lazy" src="/assets/img/lurepage-clickfix.png" alt="ClickFix Lure Page">
+          <figcaption>Figure 2. The lure page stored on the seed IOC.</figcaption>
+        </figure>
+        <p>For those who are not quite aware yet, the purpose of the kit deployment is to host assets that mimic popular turnstile/CAPTCHA solutions with malicious instructions which can be pulled/linked to by compromised sites or other adversary infrastructure (such as through phishing links). This is a de-weaponized/defanged example I recreated directly from the seed IOC utilizing DeepSeek V4.1 Flash (1017) to get an idea for what it would look like once rendered by a victim.</p>
+
+        <hr>
+
+        <h2 id="the-hunting-process">The Hunting Process</h2>
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IOC</td><td><code>calcite...[.]REDACTED</code></td></tr>
+            <tr><td>Malware</td><td>SmartApeSG (aliases HANEYMANEY, ZPHP)</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="the-decoy-front">1. The decoy front: <code>calcite...</code> root URLScan results:</h2>
+        <p>The root HTML document being served mimics a seemingly benign fake travel blog. The purpose of this infrastructure seems to intend to throw off visitors and masquerade as a legitimate site.</p>
+        <p>One thing that seemed to pique my interest was that this fake travel blog seemed to match similar samples in terms of deployment consistency with a respectful nod to the formatting containing bogus contact information. Thus, we can form a hypothesis that across some ClickFix infrastructure deployments, the format once used may be similar and could indicate or suggest technology lineage and/or shared kit components in future kits.</p>
+        <p>The payload lives at a path that a root scan would not touch.</p>
+        <figure>
+          <img loading="lazy" src="/assets/img/htmlpage.png" alt="HTML webpage root">
+          <figcaption>Figure 3. Root HTML snippet.</figcaption>
+        </figure>
+
+        <h2 id="the-gate">2. The gate: <code>/identity/principal-util.js</code></h2>
+        <p><code>principal-util.js</code> turned out to be the React application that draws the fake Cloudflare UI.</p>
+        <figure>
+          <img loading="lazy" src="/assets/img/functionwindowsgate.png" alt="Windows Gate Function">
+          <figcaption>Figure 4. The function that requires a Windows user agent.</figcaption>
+        </figure>
+        <p>The gate requires a Windows user agent. The gate renders if the environment check passes.</p>
+        <p>One item to note about this finding: many internet scanners that archive pages like this will be structurally blind to this page, given that the kit explicitly looks for Windows user agents. Many internet scanners are Linux-based. Absence of gate rendering was a key clue here.</p>
+        <p><strong>The stack</strong>: React 19.0.0, Vite, Tailwind v4.0.15, Radix Checkbox, lucide-react 0.483.0.</p>
+
+        <h2 id="the-payload">3. The payload</h2>
+        <p><strong>The payload</strong>: The outbound destination is <code>REDACTEDDOMAIN/roq</code>, where <code>roq</code> is what is run on the victim machine via <code>%LocalAppData%\NHEWS.hta</code>.</p>
+        <p>The command that is detonated by the victim builds <code>curl</code> from two variables inside nested cmd shells, downloads a payload to <code>%LocalAppData%\NHEWS.hta</code>, and runs it.</p>
+
+        <h2 id="the-loader">4. The loader: <code>/identity/claims-asset.js</code></h2>
+        <p>This 5 KB file decides whether that ever gets loaded.</p>
+        <p>In a disconnected sandbox, the script was deobfuscated:</p>
+        <pre><code>npx webcrack claims-asset.js -o out/</code></pre>
+        <p><strong>webcrack</strong> is an open-source JavaScript deobfuscator and unpacker that reverses <code>obfuscator[.]io</code> and javascript-obfuscator output; resolving string arrays, inlining decoders, and unminifying bundles back into readable source.</p>
+        <pre><code>cat out/deobfuscated.js </code></pre>
+        <p>The array hides another endpoint. Line 2 gives the key as a plain string, <code>BUILDER_TEMP_KEY_1</code>; line 8's counter starts at 0 for each chunk and steps by 2, reaching 6 at most; line 10 halves it before indexing, <code>_0x3ebacb / 2 % _0x1c6def.length</code>, so only the first four characters <code>BUIL</code> are ever read.</p>
+        <pre><code>const redactedHexstring1 = "BUILDER_TEMP_KEY_1";
+  const redactedHexstring2 = ["redacted", "hex", "array", "contained", "here", "and", "continues", "to", "go", "on", "and", "on"];</code></pre>
+        <p><a href="https://gchq.github.io/CyberChef/#recipe=Find_/_Replace(%7B'option':'Simple%20string','string':'%22'%7D,'',true,false,true,false)Find_/_Replace(%7B'option':'Simple%20string','string':','%7D,'',true,false,true,false)Find_/_Replace(%7B'option':'Simple%20string','string':'%20'%7D,'',true,false,true,false)From_Hex('Auto')XOR(%7B'option':'UTF8','string':'BUIL'%7D,'Standard',false))" rel="noopener noreferrer">CyberChef Recipe</a> Concatenating the array, converting from HEX, and XORing with key "BUIL", which results in: <code>hxxps[://]calcite...[.]REDACTED/identity/realm-json?</code>.</p>
+        <table>
+          <thead>
+            <tr><th>Artifact</th><th>Value</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>XOR key</td><td><code>BUILDER_TEMP_KEY_1</code></td><td>decodes stage 1 URL</td></tr>
+            <tr><td>Throttle key</td><td><code>CACHE_KEY_12</code></td><td>24h per site limit</td></tr>
+            <tr><td>Marker</td><td><code>cf-used-at</code></td><td>stage 1 clears, stage 2 sets</td></tr>
+            <tr><td>Stage 1 path</td><td><code>/identity/claims-asset.js</code></td><td>5 KB loader</td></tr>
+            <tr><td>Stage 2 path</td><td><code>/identity/principal-util.js</code></td><td>1.7 MB React gate</td></tr>
+            <tr><td>Next endpoint</td><td><code>/identity/realm-json?</code> + 8 chars</td><td>script injection target</td></tr>
+            <tr><td>Payload host</td><td><code>REDACTEDDOMAIN/roq</code></td><td>HTA download</td></tr>
+            <tr><td>Dropped file</td><td><code>%LocalAppData%\NHEWS.hta</code></td><td>executed via mshta</td></tr>
+            <tr><td>UA gate</td><td><code>userAgent.indexOf('win')</code></td><td>Windows only</td></tr>
+            <tr><td>CSS id</td><td><code>#captcha-css</code></td><td>surviving stylesheet</td></tr>
+            <tr><td>Build stack</td><td>React 19, Vite, Tailwind v4, Radix, lucide</td><td>app fingerprint</td></tr>
+            <tr><td>Bundle hash</td><td><code>...5b5a5</code></td><td>calciteperistyle build</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="the-stage-transition">5. The stage transition</h2>
+        <p><code>claims-asset.js</code> injects a script from <code>/identity/realm-json?&lt;8 chars&gt;</code> and never names <code>principal-util.js</code>, which was scanned separately and returns a 1.7 MB React application. The only capture of <code>realm-json</code> is a 504 whose body is unrecoverable, so the link between the two is inferred from the shared <code>/identity/</code> convention, the ThreatFox reporter annotation, and the scan order; not observed. No capture in the available window shows <code>realm-json</code> returning content. However, one was not obtained at the time of this analysis.</p>
+
+        <h2 id="what-this-means">6. What this means</h2>
+        <p><strong>The state is two components.</strong> <code>CACHE_KEY_12</code> is a 24-hour throttle written by the loader; <code>cf-used-at</code> is written by the gate and cleared by the loader on the next cycle. The loader re-arms the gate.</p>
+        <p><strong>The infrastructure is measured in hours.</strong> Path returned 200 on 19 Oct and 404 by 27 Oct. Domain served a decoy front until 30 Oct and was a parking page by 18 Nov, on a different ASN.</p>
+
+        <h2 id="detection-opportunities">7. Detection opportunities</h2>
+        <p><strong>The forensic artifact almost nobody hunts.</strong> An executed Win+R paste writes to <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU</code>, and it fires even when the pasted string is benign.</p>
+        <p><strong>Process ancestry.</strong> <code>explorer.exe</code> → <code>cmd.exe</code> × 3 → <code>curl.exe</code> → <code>mshta.exe</code>, plus any <code>.hta</code> written to <code>%LOCALAPPDATA%</code>. (derived from payload command, which differs from payload to payload, and they change frequently).</p>
+        <p>The favicon image used by the kit seems to survive rotation in many cases and was able to detect a cluster of related infrastructure.</p>
+        <p>The Favicon is unique and looks like a real graphic, and isn't just blank or transparent.</p>
+        <figure>
+          <img loading="lazy" src="/assets/img/favicongraphic.png" alt="The kit's favicon graphic">
+          <figcaption>Figure 5. The favicon served by the seed IOC.</figcaption>
+        </figure>
+
+        <h2 id="limitations">8. Limitations</h2>
+        <ul>
+          <li>Windows check → a capture of the gate could not be located.</li>
+          <li>The <code>realm-json</code> → <code>principal-util.js</code> link is inferred, not observed.</li>
+          <li>URLScan search covers 30 days; the earliest scan here is outside that window.</li>
+          <li>Single sample. No attribution claim.</li>
+          <li>The bundle was read statically, nothing was executed, the HTA was never retrieved (dead infrastructure).</li>
+        </ul>
+
+        <h2 id="trends-from-favicon-search">9. Trends from Favicon Search</h2>
+        <figure>
+          <img loading="lazy" src="/assets/img/clickfixtrendchart.png" alt="Trend chart of matching scans">
+          <figcaption>Figure 6. Trend chart of scans from the favicon search in URLScan.</figcaption>
+        </figure>
+        <ul>
+          <li>Acquisition has plateaued (for deployments using this specific favicon).</li>
+          <li>These figures measure <strong>scan activity</strong>, not live infrastructure, but can still partially reveal how domains are appearing over time as they are submitted.</li>
+        </ul>
+        <figure>
+          <img loading="lazy" src="/assets/img/scantrendsclickfix.png" alt="Monthly scan volume and cumulative domain footprint">
+          <figcaption>Figure 7. Cohort characteristics by domain type.</figcaption>
+        </figure>
+        <ul>
+          <li>Matching scans grew from a first appearance in December 2025 to 2,125 by December 2026, with quarterly spikes in April, July and October that rescan an established target set while new-domain acquisition flattened after July 2026.</li>
+        </ul>
+        <figure>
+          <img loading="lazy" src="/assets/img/clustermapclickfix.png" alt="Cluster map of naming archetypes over time">
+          <figcaption>Figure 8. Cluster map of naming archetypes over time.</figcaption>
+        </figure>
+        <ul>
+          <li>Domains rotate through registry families in sequence: a <code>.top</code> cohort of 204 domains ending 20 August 2026, then <code>.co</code>, <code>.info</code>, <code>.org</code> and <code>.net</code>; a same-day handover consistent with deliberate blocklist evasion.</li>
+        </ul>
+
+        <h2 id="revelations">10. Revelations</h2>
+
+        <h3>Detecting Execution, responding, and lessons learned. How?</h3>
+        <blockquote>
+          <p>Please see my breakdown on one of my prior articles, <a href="https://adversarypath.com/writing/lumma-stealer-incident-response/" target="_blank" rel="noopener noreferrer">Lumma Stealer in Incident Response</a>, as this will arm you with the knowledge needed to respond to this threat including specific detection tricks.</p>
+        </blockquote>
+
+        <h3>Why do we hunt this infrastructure when kits will change?</h3>
+        <blockquote>
+          <p>The question answers itself partially. This hunt is a snapshot of activity from a certain time frame and helps educate cybersecurity professionals how kits are evolving over time, and ushers in an ability to predictably determine how kits will change and where to look next as kits evolve over time.</p>
+        </blockquote>
+
+        <h3>Does this mean SmartApeSG and ClickFix is being less observed?</h3>
+        <blockquote>
+          <p>Starkly the opposite. There are many variants of ClickFix, including other kits and methods used to gain access. Not all involve malware or a payload. Some simply steal sessions or abuse device code flow authentication mechanisms (OAuth 2.0 device authorization grant) to establish identity access. Given that attackers find success with this method (evidenced by the sheer volume of deployments over time), it is doubtful that we will see a decline in this type of phishing until organizations begin to address this surface area seriously. This is a very new area of cybersecurity that has been addressed solely with glue and strong duct tape. Many cybersecurity providers and solutions are currently tackling these problems efficiently.</p>
+        </blockquote>
+
+        <h3>How does ClickFix infrastructure get to the end user?</h3>
+        <blockquote>
+          <p>It depends. Two of the most popular methods are compromising legitimate, but vulnerable websites and inserting malicious JavaScript to load from these deployments, and via phishing emails. The two best mitigation mechanisms are to deploy tools that remove phishing emails AND monitoring/preventing malicious web traffic AND deploying reputable endpoint detection and response. Remember though, once something gets to the endpoint, it should have been caught earlier.</p>
+        </blockquote>
+
+        <h3>How can we be proactive about this surface area?</h3>
+        <blockquote>
+          <p>Great question. Having phishing mitigation and endpoint detection/response mechanisms are step 1, but dedicated security teams need to keep on track with the trends of the deployment of this infrastructure. For example, locating reliable, bulletproof artifacts for hunting and assessing new infrastructure and preemptively blocking known (soon to be) malicious infrastructure and populating a domain blocklist certainly can help. This is just one variant of ClickFix, and is not all-encompassing of every single bit of infrastructure. Don't forget that employees may be able to receive corporate emails on their BYOD devices, and the corporate firewall blocklist may not be enforced there.</p>
+        </blockquote>
+
+        <h3>How can we save time while doing everything we can?</h3>
+        <blockquote>
+          <p>Using community-driven threat intelligence feeds actively uncovering new domains helps organizations lean on the shoulders of giants without performing the hunts themselves. But this results in less "tailoring" of the hunt to the organization's surface area. For something such as ClickFix, it's a very opportunistic attack that isn't always tailored, so there is some leeway that maybe ClickFix hunts don't need to be tailored as much, and an organization can measureably improve their coverage by using threat feeds alone without hunting. However, hunting is still valuable and can help close a remaining percentage, so it should not be discarded, but instead balanced. Dedicated security teams should train themselves on open search tools and know how to perform a tailored hunt when required and it needs to be automated as much as possible.</p>
+        </blockquote>
+
+        <h2 id="quick-wins">Quick Wins (if applicable):</h2>
+        <ul>
+          <li>Determine if Windows Run prompt is needed in the organization and disable with GPO if applicable.</li>
+          <li>Select, deploy, configure, test, and red-team an identity or takeover prevention solution within your environment to automate detection and response to compromised accocunts. Measure typical geolocations based on IP, user agents, new devices, etc.</li>
+          <li>Maintain an ingestion feed from a reliable threat intelligence provider and maintain a preemptive blocklist after verifying true positive hits.</li>
+          <li>Determine if device code flow auth is needed in the organization and disable it via identity policies.</li>
+          <li>Alert when a user pastes code into the windows run prompt.</li>
+          <li>Alert when a non-browser process spawns DNS requests and when MSHTA/Curl spawn from unusual processes.</li>
+        </ul>
+        <p>Phishing has always been a problem for organizations, but the economics behind it have shifted:</p>
+        <p>For years, malware dominated initial access, until EDR got good enough at catching commodity malware that adversaries largely stopped bothering to write it. What's replacing it is quieter: ClickFix-style intrusions, where the victim is talked into running the payload themselves; usually a Malware-as-a-Service implant, wrapped in just enough social engineering to get past the person at the keyboard.</p>
+        <p>No exploit, no obviously malicious binary, just a signed Windows utility doing exactly what it was told. Which means this whole class of attack leans disproportionately on EDR to catch it at the endpoint, and that's more trust than I think a detection-and-response platform should be asked to carry.</p>
+        <p>Think of it this way: a house with a locked door and Ring cameras. The burglar doesn't pick the lock; he talks someone inside into opening the door and walking him in. The door worked. The cameras recorded everything. The house still gets robbed, because detection and response only pays off if someone is watching in time to respond, and nobody built a control for "the intruder was invited in."</p>
+      </article>
+
+      <nav class="post__nav" aria-label="Post navigation">
+        <a class="prev" href="/writing/email-header-triage/">← previous</a>
+      </nav>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 Anthony Picciano</p>
+      <p>adversarypath.com</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
